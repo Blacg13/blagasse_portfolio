@@ -1,5 +1,5 @@
 import style from './Title.module.css';
-import { GithubIcon, LinkedinIcon, ResumeIcon } from '../Icons/Icons.jsx';
+import { GithubIcon, LinkedinIcon } from '../Icons/Icons.jsx';
 const Title = () => {
   return (
     <section className={style['title-all']}>
@@ -16,10 +16,6 @@ const Title = () => {
         </div>
       </div>
       <div className={style['title-links']}>
-        <a target='_blank' rel='noopener noreferrer' href={`${import.meta.env.BASE_URL}files/CV_Lagasse.pdf`}>
-          <ResumeIcon className={style['link-icon']} />
-          <p>resume</p>
-        </a>
         <a target='_blank' rel='noopener noreferrer' href='https://github.com/Blacg13'>
           <GithubIcon className={style['link-icon']} />
           <p>github</p>

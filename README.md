@@ -41,4 +41,4 @@ Every push to `main` builds the site and publishes it on GitHub Pages (`.github/
 ## Credits
 
 - Technology logos: [Simple Icons](https://simpleicons.org) (CC0). Each logo belongs to its owner; the Claude symbol belongs to Anthropic.
-- GitHub, LinkedIn and resume icons: [Bootstrap Icons](https://icons.getbootstrap.com) (MIT).
+- GitHub and LinkedIn icons: [Bootstrap Icons](https://icons.getbootstrap.com) (MIT).
