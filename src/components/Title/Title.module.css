@@ -36,20 +36,20 @@
 .title-links {
     padding: 0.8em;
     display: flex;
+    flex-flow: row wrap;
+    gap: 0.5em;
     justify-content: space-evenly;
     a {
         line-height: 0.1em;
     }
 }
-#file-icon {
-    width: 15px;
-    height: 15px;
+.title-links a {
+    align-items: center;
+    gap: 0.4em;
 }
-#logo-github {
-    width: 16px;
-    height: 16px;
-}
-#logo-linkedin {
-    width: 24px;
-    height: 24px;
+.link-icon {
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+    color: var(--link-txt-color);
 }

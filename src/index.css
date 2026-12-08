@@ -55,6 +55,7 @@
   --primary-color-light: #3fccca;
   --secondary-color: #A3ADAA;
   --tertiary-color: #A54657;    
+  --link-txt-color: #1A1B25;
 }
 :root[data-theme="dark"] {
   --bg-color: #1A1B25 ;
@@ -63,21 +64,24 @@
   --primary-color-light: #2ca5a3;
   --secondary-color: #A4AEAB;
   --tertiary-color: #D20F2A;
+  --link-txt-color: #1A1B25;
 }
 /*================================================================================================*/
 /** Custom properties : FONTS **/
 /*================================================================================================*/
 @font-face {
   font-family: "Montserrat";
-  src: url("/src//assets/fonts/MontserratAlternates-Regular.otf"), format("opentype");
+  src: url("./assets/fonts/MontserratAlternates-Regular.otf") format("opentype");
   font-weight: normal;
-  font-size: normal;
+  font-style: normal;
+  font-display: swap;
 }
 @font-face {
   font-family: "Consolas";
-  src: url("/src/assets/fonts/CONSOLA.TTF"), format("opentype");
+  src: url("./assets/fonts/CONSOLA.TTF") format("truetype");
   font-weight: normal;
-  font-size: normal;
+  font-style: normal;
+  font-display: swap;
 }
 :root {
   --title-font: "Consolas";

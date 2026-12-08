@@ -69,7 +69,10 @@ a {
   flex-flow: row nowrap;
 
   background-color: var(--secondary-color);
-  color: var(--txt-color);
+  /* dark text on the grey and teal backgrounds, in both themes */
+  &, & * {
+    color: var(--link-txt-color);
+  }
   &:hover {
       background-color: var(--primary-color);
       transition: all 0.1s ease-in-out;
@@ -79,8 +82,9 @@ a {
       filter: brightness(1.2);
       transition: all 0.1s ease-in-out;
   }
-  p {
-      color: var(--bg-color);
+  &:focus-visible {
+      outline: 3px solid var(--tertiary-color);
+      outline-offset: 2px;
   }
 }
 /*================================================================================================*/

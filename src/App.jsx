@@ -1,7 +1,7 @@
 import './App.css';
-import Title from '/src/components/Title/Title';
-import ModeSwitcher from '/src/components/ModeSwitcher/ModeSwitcher';
-import Tabs from '/src/components/Tabs/Tabs';
+import Title from "./components/Title/Title";
+import ModeSwitcher from "./components/ModeSwitcher/ModeSwitcher";
+import Tabs from "./components/Tabs/Tabs";
 
 function App() {
   return (
