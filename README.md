@@ -8,6 +8,7 @@ Hi, welcome to my portfolio :-)
 
 | Project | Code | Demo |
 | --- | --- | --- |
+| Writing workshop | [atelier](https://github.com/Blacg13/atelier) | [open](https://blacg13.github.io/atelier/) |
 | Disneydle | [IF3_Disneydle](https://github.com/Blacg13/IF3_Disneydle) | [play](https://blacg13.github.io/IF3_Disneydle/) |
 | SunHours | [IF3_sunhours](https://github.com/Blacg13/IF3_sunhours) | [open](https://blacg13.github.io/IF3_sunhours/) |
 | Todo Manager | [IF3_exo_react_06_todoManager](https://github.com/Blacg13/IF3_exo_react_06_todoManager) | [open](https://blacg13.github.io/IF3_exo_react_06_todoManager/) |
@@ -41,4 +42,4 @@ Every push to `main` builds the site and publishes it on GitHub Pages (`.github/
 ## Credits
 
 - Technology logos: [Simple Icons](https://simpleicons.org) (CC0). Each logo belongs to its owner; the Claude symbol belongs to Anthropic.
-- GitHub, LinkedIn and resume icons: [Bootstrap Icons](https://icons.getbootstrap.com) (MIT).
+- GitHub and LinkedIn icons: [Bootstrap Icons](https://icons.getbootstrap.com) (MIT).
