@@ -9,8 +9,12 @@
     margin: var(--size);
     border-radius: 10em;
     border: solid 0.2em var(--secondary-color);
-    &:hover {
+    &:hover, &:focus-visible {
         border: solid 0.2em var(--primary-color);
+    }
+    &:focus-visible {
+        outline: 3px solid var(--tertiary-color);
+        outline-offset: 3px;
     }
     /*=== position ===*/
     align-self: end;

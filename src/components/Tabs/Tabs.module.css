@@ -86,29 +86,41 @@
 /**style of elements**/
 /* ----------------------------------------------------------------------------------------------- */
 .tab-tech {
-    padding: .5em;
+    margin: 0;
+    padding: .5em 0;
     display: flex;
-    gap: 2em;
+    flex-flow: row wrap;
+    gap: 0.6em 1em;
     justify-content: center;
-    
-    div {
+
+    li {
         border: solid 0.2em var(--primary-color);
         border-radius: 1.5em;
         font-size: 0.8em;
-        line-height: 0.1em;
-        padding-left: 1ch;
-        padding-right: 1ch;
+        line-height: 1.2;
+        padding: 0.25em 1ch;
         display: flex;
         flex-flow: row nowrap;
         justify-content: center;
         align-items: center;
         gap: 0.5em;
+        white-space: nowrap;
 
         img {
             height: 1.3em;
-            color: #3c873a;
+            width: auto;
         }
     }
+    /* Claude label: Claude's own terracotta color instead of the site color */
+    .tech-claude {
+        border-color: #D97757;
+        cursor: help;
+    }
+}
+.tab-spin-title:focus-visible {
+    outline: 3px solid var(--tertiary-color);
+    outline-offset: 4px;
+    border-radius: var(--radius-value);
 }
 .tab-links {
     padding: var(--padding-value);

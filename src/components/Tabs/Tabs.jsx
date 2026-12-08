@@ -3,13 +3,13 @@ import tabs from "./tabs.js"
 import style from "./Tabs.module.css"
 
 const Tabs = () => {
-  const sortedTabs = tabs.sort((a, b) => {
-    if (!a.projectDate) return -1; 
-    if (!b.projectDate) return 1;  
-    return b.projectDate - a.projectDate; 
+  // Copy before sorting so the imported array is not modified. "About me" (no date) stays on top.
+  const sortedTabs = [...tabs].sort((a, b) => {
+    if (!a.projectDate) return -1;
+    if (!b.projectDate) return 1;
+    return b.projectDate - a.projectDate;
   });
 
-  
   return (
     <div className={style['tabs-container']}>
       {sortedTabs.map((tab) => {        
@@ -19,7 +19,6 @@ const Tabs = () => {
             tabId={tab.tabTitle + tab.id}
             topic={tab.tabTopic}
             title={tab.tabTitle}
-            date={tab.projectDate}
             techUsed={tab.projectLanguages}
             img={tab.tabImg}
             content={tab.tabContent}

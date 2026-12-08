@@ -1,31 +1,37 @@
 import style from './ModeSwitcher.module.css';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useSpring, animated } from '@react-spring/web';
+
+// The saved theme is applied in index.html before React starts (no flash of the wrong theme).
+// This button only switches it and remembers the choice in localStorage.
 const ModeSwitcher = () => {
-  const HTML = useRef(document.documentElement);
-  localStorage.setItem("theme", HTML.current.getAttribute("data-theme"));
-  const switchTheme = () => {
-    const currentTheme = HTML.current.getAttribute("data-theme");
-    const newTheme = currentTheme === "dark" ? "light" : "dark";
-    HTML.current.setAttribute("data-theme", newTheme);
-    localStorage.setItem("theme", newTheme);
-  }
-  const [theme, setTheme] = useState(localStorage.getItem("theme"));
+  const [theme, setTheme] = useState(
+    () => document.documentElement.getAttribute('data-theme') || 'dark'
+  );
   const handleClick = () => {
-    switchTheme();
-    setTheme(theme === "dark" ? "light" : "dark");
-  }
+    const newTheme = theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', newTheme);
+    try {
+      localStorage.setItem('theme', newTheme);
+    } catch {
+      // Storage can be blocked (private mode): the theme still switches for this visit.
+    }
+    setTheme(newTheme);
+  };
   // animations ----------------------------------
-    const transition = useSpring({
-      transform: `translateX(${HTML.current.getAttribute("data-theme") === "dark" ? 0.05 : 1.6}em)`,
-      config: { mass: 1, tension: 130, friction: 30 },
-    });
+  const transition = useSpring({
+    transform: `translateX(${theme === 'dark' ? 0.05 : 1.6}em)`,
+    config: { mass: 1, tension: 130, friction: 30 },
+  });
   //------------------------------------------------
   return (
-    <button 
-      className={HTML.current.getAttribute("data-theme") === "dark" ? style['mode-dark'] : style['mode-light']}
-      onClick={handleClick}>
-      <animated.div style={transition} ></animated.div>
+    <button
+      type='button'
+      className={theme === 'dark' ? style['mode-dark'] : style['mode-light']}
+      onClick={handleClick}
+      aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+    >
+      <animated.div style={transition}></animated.div>
     </button>
   );
 };

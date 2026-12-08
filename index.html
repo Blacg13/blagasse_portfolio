@@ -2,9 +2,21 @@
 <html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/blagasse.webp" />
+    <link rel="icon" type="image/webp" href="./blagasse.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Portfolio of Bénédicte Lagasse, web developer: projects in HTML, CSS, JavaScript and React." />
     <title>LAGASSE Bénédicte</title>
+    <script>
+      // Apply the theme saved by the switch button before the page is drawn.
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch {
+        // localStorage blocked: keep the default dark theme.
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

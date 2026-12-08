@@ -14,9 +14,20 @@ const Tab = ({
     liveLink,
   }) => {
     const [isActive, setActive] = useState(false);
+    const contentId = `${tabId}_content`.replace(/\s+/g, '-');
     const handleClick = () => {
-      setActive(!isActive)
+      setActive(!isActive);
+    };
+    // The title works like a button: Enter or Space opens and closes the tab.
+    const handleKeyDown = (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        handleClick();
       }
+    };
+    // Local files live in public/: prefix them with the base URL (GitHub Pages serves the site in a sub-folder).
+    const asset = (path) =>
+      /^https?:/.test(path) ? path : `${import.meta.env.BASE_URL}${path}`;
     // animations ----------------------------------
     const spin = useSpring({
       transform: `rotateY(${isActive ? 180 : 0}deg)`,
@@ -32,13 +43,18 @@ const Tab = ({
     //------------------------------------------------    
     return (
       <section 
-      id={`${tabId}_${topic}`} 
-      className={style[`${topic}-clicked`]} 
+      id={`${tabId}_${topic}`.replace(/\s+/g, '-')}
+      className={style[`${topic}-clicked`]}
       >
         <animated.div
           className={style['tab-spin-title']}
           style={spin}
-          onClick ={handleClick}
+          onClick={handleClick}
+          onKeyDown={handleKeyDown}
+          role='button'
+          tabIndex={0}
+          aria-expanded={isActive}
+          aria-controls={contentId}
         >
           <div className={style['flip-card-container']}>
             <div
@@ -50,27 +66,34 @@ const Tab = ({
             </div>
           </div>
         </animated.div>
-        <animated.div className={style['tab-content']} style={fade}>
-          {img ? <img src={`/images/${img}`} alt={`view of ` + title} /> : null}
-          <div className={style['tab-tech']}>
-          {techUsed ? techUsed.map((techItem) => {
-            return (
-              <div key={techItem}>
-                {tech.filter((tech) => tech.title === techItem).map((tech) => {
-                  return (
-                    <img
-                      key={tech.id}
-                      src={tech.img}
-                      alt={tech.title}
-                    />
-                  );
-                })}
-              <p>{techItem}</p>
-              </div>
-            );
-          }) : null}
-          </div>
-          <p>{content}</p>
+        <animated.div id={contentId} className={style['tab-content']} style={fade}>
+          {img ? (
+            <img
+              src={asset(`images/${img}`)}
+              alt={`Screenshot of ${title}`}
+              loading='lazy'
+            />
+          ) : null}
+          {techUsed ? (
+            <ul className={style['tab-tech']} aria-label='Technologies'>
+              {techUsed.map((techItem) => {
+                const techInfo = tech.find((t) => t.title === techItem);
+                return (
+                  <li
+                    key={techItem}
+                    className={techItem === 'Claude' ? style['tech-claude'] : undefined}
+                    title={techInfo?.tooltip}
+                  >
+                    {techInfo ? <img src={asset(techInfo.img)} alt='' /> : null}
+                    <span>{techItem}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : null}
+          {content.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
           <div className={style['tab-links']}>
             {githubLink ? <a href={githubLink} target='_blank' rel='noopener noreferrer'>
               See the code on github
