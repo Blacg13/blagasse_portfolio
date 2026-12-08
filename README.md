@@ -8,6 +8,7 @@ Hi, welcome to my portfolio :-)
 
 | Project | Code | Demo |
 | --- | --- | --- |
+| Writing workshop | [atelier](https://github.com/Blacg13/atelier) | [open](https://blacg13.github.io/atelier/) |
 | Disneydle | [IF3_Disneydle](https://github.com/Blacg13/IF3_Disneydle) | [play](https://blacg13.github.io/IF3_Disneydle/) |
 | SunHours | [IF3_sunhours](https://github.com/Blacg13/IF3_sunhours) | [open](https://blacg13.github.io/IF3_sunhours/) |
 | Todo Manager | [IF3_exo_react_06_todoManager](https://github.com/Blacg13/IF3_exo_react_06_todoManager) | [open](https://blacg13.github.io/IF3_exo_react_06_todoManager/) |

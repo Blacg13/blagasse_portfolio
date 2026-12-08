@@ -14,6 +14,20 @@ const tabs = [
     ],
   },
   {
+    id: 10,
+    tabTopic: 'project',
+    tabTitle: 'Writing workshop',
+    projectDate: finishedWithClaude,
+    projectLanguages: ['HTML5', 'CSS3', 'JavaScript', 'Claude'],
+    tabImg: 'atelier.webp',
+    tabContent: [
+      'A pocket creative writing workshop, in French: build your own session of exercises, draw prompts at random and write against a timer. ',
+      'Rare words for inspiration, fixed poetic forms, about fifty Oulipo constraints, longer prompts filtered by theme and form. The session is saved in the browser, and the site works on mobile and with the keyboard. ',
+    ],
+    githubProjectLink: 'https://github.com/Blacg13/atelier',
+    liveProjectLink: 'https://blacg13.github.io/atelier/',
+  },
+  {
     id: 2,
     tabTopic: 'project',
     tabTitle: 'Disneydle',
