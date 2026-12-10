@@ -1,4 +1,3 @@
-<img width="1173" height="1173" alt="code-canard" src="https://github.com/user-attachments/assets/526c00b3-5ed0-4717-8afa-9c1a465f8c86" />
 # Portfolio
 
 Hi, welcome to my portfolio :-)
