@@ -26,8 +26,12 @@ main {
   }
 }
 @media screen and (max-width: 1000px) {
+  /* Sur mobile, la page défile normalement : pas de hauteur fixe ni d'overflow caché */
   #root {
     flex-flow: column nowrap;
+    height: auto;
+    min-height: 96dvh;
+    overflow: visible;
   }
 }
 @media screen and (min-width: 1000px) {
